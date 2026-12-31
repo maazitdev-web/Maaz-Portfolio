@@ -1664,3 +1664,35 @@ textarea:focus-visible {
     }
 
 }
+
+/* =================================
+   VIEW CV BUTTON
+================================= */
+
+.view-cv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: #252522;
+    color: #F5F1E9;
+    border: 1px solid #252522;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.view-cv-btn:hover {
+    background: #B49A70;
+    color: #252522;
+    border-color: #B49A70;
+    transform: translateY(-3px);
+}
+
+.view-cv-btn i {
+    font-size: 16px;
+}
