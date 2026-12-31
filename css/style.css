@@ -27,8 +27,8 @@
     --color-border: #DED7CB;
     --color-border-dark: rgba(255, 255, 255, 0.14);
 
-    --font-body: "DM Sans", sans-serif;
-    --font-heading: "Manrope", sans-serif;
+--font-heading: "Space Grotesk", sans-serif;
+--font-body: "DM Sans", sans-serif;
 
     --container-width: 1200px;
 
@@ -100,7 +100,7 @@ ul {
 }
 
 .container {
-    width: min(90%, var(--container-width));
+    width: min(94%, 1440px);
     margin-inline: auto;
 }
 
@@ -682,7 +682,9 @@ textarea:focus-visible {
 
 .service-card {
     position: relative;
-    min-height: 320px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
     padding: 30px;
     background: var(--color-white);
     border: 1px solid var(--color-border);
@@ -708,6 +710,7 @@ textarea:focus-visible {
 .service-icon {
     width: 56px;
     height: 56px;
+    flex-shrink: 0;
     display: grid;
     place-items: center;
     background: var(--color-bg-soft);
@@ -717,14 +720,17 @@ textarea:focus-visible {
 }
 
 .service-card h3 {
+    min-height: 60px;
     margin-top: 30px;
     color: var(--color-dark);
     font-family: var(--font-heading);
     font-size: 20px;
     font-weight: 700;
+    line-height: 1.5;
 }
 
 .service-card > p {
+    min-height: 0;
     margin-top: 13px;
     color: var(--color-muted);
     font-size: 13px;
@@ -733,7 +739,8 @@ textarea:focus-visible {
 
 .service-caption {
     display: block;
-    margin-top: 25px;
+    margin-top: auto;
+    padding-top: 25px;
     color: var(--color-accent-dark);
     font-size: 9px;
     font-weight: 700;
@@ -1416,7 +1423,7 @@ textarea:focus-visible {
     }
 
     .section {
-        padding: 78px 0;
+        padding: 80px 0;
     }
 
     .hero-section {
@@ -1487,7 +1494,7 @@ textarea:focus-visible {
     }
 
     .experience-card {
-        padding: 25px;
+        padding: 28px;
     }
 
     .experience-main {
@@ -1507,13 +1514,14 @@ textarea:focus-visible {
     }
 
     .service-card {
-        min-height: auto;
-        padding: 26px;
-    }
+    min-height: 320px;
+    padding: 26px;
+}
+
 
     .skills-layout {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 45px;
     }
 
     .skill-row {
@@ -1531,7 +1539,7 @@ textarea:focus-visible {
 
     .project-grid {
         grid-template-columns: 1fr;
-        gap: 25px;
+        gap: 24px;
     }
 
     .project-visual {
