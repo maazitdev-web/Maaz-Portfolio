@@ -1,71 +1,33 @@
 
-/* =================================
-   HERO TEXT ANIMATION
-================================= */
-
-// Select the text element
-const roleText = document.getElementById("role-text");
-
-// List of professions
-const roles = [
-    "Web Development",
-    "Frontend Development",
-    "UI Design",
-    "Creative Web Experiences"
-];
-
-// Starting position
-let roleIndex = 0;
-
-// Change profession every 2 seconds
-if (roleText) {
-
-    setInterval(() => {
-
-        // Fade out current text
-        roleText.classList.add("fade-out");
-
-        setTimeout(() => {
-
-            // Move to next profession
-            roleIndex++;
-
-            // Restart when list ends
-            if (roleIndex >= roles.length) {
-                roleIndex = 0;
-            }
-
-            // Update text
-            roleText.textContent = roles[roleIndex];
-
-            // Fade in new text
-            roleText.classList.remove("fade-out");
-
-        }, 400);
-
-    }, 2000);
-
-}
+/* =========================================
+   MAAZ KHAN PORTFOLIO
+   MAIN JAVASCRIPT
+========================================= */
 
 
-/* =================================
-   ANIMATED MOBILE NAVIGATION
-================================= */
+/* =========================================
+   01. MOBILE NAVIGATION
+========================================= */
 
 const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
 
 if (menuToggle && navLinks) {
 
-    // Open and close menu
+    function closeMenu() {
+        navLinks.classList.remove("active");
+        menuToggle.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+    }
+
     menuToggle.addEventListener("click", () => {
 
         const isOpen = navLinks.classList.toggle("active");
 
-        // Animate hamburger into cross
         menuToggle.classList.toggle("active", isOpen);
 
-        // Update accessibility
         menuToggle.setAttribute(
             "aria-expanded",
             String(isOpen)
@@ -78,30 +40,43 @@ if (menuToggle && navLinks) {
 
     });
 
-    // Close menu after clicking a link
+    // Close menu after clicking a navigation link
+
     navLinks.querySelectorAll("a").forEach(link => {
 
-        link.addEventListener("click", () => {
+        link.addEventListener("click", closeMenu);
 
-            navLinks.classList.remove("active");
-            menuToggle.classList.remove("active");
+    });
 
-            menuToggle.setAttribute("aria-expanded", "false");
+    // Close menu when clicking outside
 
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open navigation menu"
-            );
+    document.addEventListener("click", event => {
 
-        });
+        if (
+            !navLinks.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            closeMenu();
+        }
+
+    });
+
+    // Close menu when returning to desktop layout
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 850) {
+            closeMenu();
+        }
 
     });
 
 }
 
-/* =================================
-   CONTACT FORM SUBMISSION
-================================= */
+
+/* =========================================
+   02. CONTACT FORM
+========================================= */
 
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
@@ -109,24 +84,27 @@ const submitBtn = document.getElementById("submit-btn");
 
 if (contactForm && formStatus && submitBtn) {
 
-    contactForm.addEventListener("submit", async function (event) {
+    contactForm.addEventListener("submit", async event => {
 
-        // Stop the default page redirect
         event.preventDefault();
 
-        // Show sending status
+        if (!contactForm.reportValidity()) {
+            return;
+        }
+
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
+
         formStatus.textContent = "";
+        formStatus.style.color = "";
 
         try {
 
-            // Send form data to Formspree
             const response = await fetch(contactForm.action, {
                 method: "POST",
                 body: new FormData(contactForm),
                 headers: {
-                    "Accept": "application/json"
+                    Accept: "application/json"
                 }
             });
 
@@ -135,9 +113,8 @@ if (contactForm && formStatus && submitBtn) {
                 formStatus.textContent =
                     "Thank you! Your message has been sent successfully.";
 
-                formStatus.style.color = "#ffffff";
+                formStatus.style.color = "#D8C7A9";
 
-                // Clear the form
                 contactForm.reset();
 
             } else {
@@ -145,41 +122,42 @@ if (contactForm && formStatus && submitBtn) {
                 formStatus.textContent =
                     "Something went wrong. Please try again.";
 
-                formStatus.style.color = "#ffffff";
+                formStatus.style.color = "#F0A5A5";
 
             }
 
         } catch (error) {
 
+            console.error("Contact form error:", error);
+
             formStatus.textContent =
                 "Unable to send your message. Please check your connection.";
 
-            formStatus.style.color = "#ffffff";
+            formStatus.style.color = "#F0A5A5";
+
+        } finally {
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML =
+                'Send Message <i class="fa-solid fa-arrow-right"></i>';
 
         }
-
-        // Restore the button
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Send Message";
 
     });
 
 }
 
 
-/* =================================
-   PREMIUM SCROLL REVEAL ANIMATION
-================================= */
+/* =========================================
+   03. SCROLL REVEAL ANIMATIONS
+========================================= */
 
-// Enable JavaScript-based animations
 document.documentElement.classList.add("js-enabled");
 
-// Select elements from both directions
 const revealElements = document.querySelectorAll(
     ".reveal, .reveal-left"
 );
 
-// Check browser support
 if ("IntersectionObserver" in window) {
 
     const revealObserver = new IntersectionObserver(
@@ -189,10 +167,8 @@ if ("IntersectionObserver" in window) {
 
                 if (entry.isIntersecting) {
 
-                    // Start the entrance animation
                     entry.target.classList.add("show");
 
-                    // Stop observing after animation
                     observer.unobserve(entry.target);
 
                 }
@@ -201,26 +177,30 @@ if ("IntersectionObserver" in window) {
 
         },
         {
-            threshold: 0.15
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
         }
     );
 
-    // Observe every reveal element
     revealElements.forEach(element => {
+
         revealObserver.observe(element);
+
     });
 
 } else {
 
-    // Show elements if IntersectionObserver is unsupported
     revealElements.forEach(element => {
+
         element.classList.add("show");
+
     });
 
 }
 
+
 /* =========================================
-   ACTIVE NAVIGATION ON SCROLL
+   04. ACTIVE NAVIGATION ON SCROLL
 ========================================= */
 
 const activeNavLinks = document.querySelectorAll(
@@ -228,27 +208,27 @@ const activeNavLinks = document.querySelectorAll(
 );
 
 const pageSections = document.querySelectorAll(
-    "section[id]"
+    "main section[id]"
 );
 
-if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window && activeNavLinks.length) {
 
     const sectionObserver = new IntersectionObserver(
-        (entries) => {
+        entries => {
 
-            entries.forEach((entry) => {
+            entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
 
                     const currentSection = entry.target.id;
 
-                    activeNavLinks.forEach((link) => {
+                    activeNavLinks.forEach(link => {
 
-                        link.classList.remove("active");
+                        const isActive =
+                            link.getAttribute("href") ===
+                            `#${currentSection}`;
 
-                        if (link.getAttribute("href") === `#${currentSection}`) {
-                            link.classList.add("active");
-                        }
+                        link.classList.toggle("active", isActive);
 
                     });
 
@@ -262,66 +242,35 @@ if ("IntersectionObserver" in window) {
         }
     );
 
-    pageSections.forEach((section) => {
+    pageSections.forEach(section => {
+
         sectionObserver.observe(section);
+
     });
 
 }
 
 
 /* =========================================
-   YOURSHOP CASE STUDY TOGGLE
+   05. AUTOMATIC FOOTER YEAR
 ========================================= */
 
-const caseStudyButton = document.querySelector(".case-study-toggle");
-const caseStudyClose = document.querySelector(".case-study-close");
-const caseStudyContent = document.getElementById("yourshop-case-study");
+const currentYear = document.getElementById("current-year");
 
-if (caseStudyButton && caseStudyContent) {
+if (currentYear) {
 
-    const buttonText = caseStudyButton.querySelector("span");
-
-    // Function to open or close the case study
-    function toggleCaseStudy(open) {
-
-        caseStudyContent.classList.toggle("is-open", open);
-
-        caseStudyButton.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
-
-        buttonText.textContent = open
-            ? "Show Less"
-            : "View Case Study";
-
-    }
-
-    // Main button
-    caseStudyButton.addEventListener("click", () => {
-
-        const isOpen =
-            caseStudyButton.getAttribute("aria-expanded") === "true";
-
-        toggleCaseStudy(!isOpen);
-
-    });
-
-    // Show Less button inside the case study
-    if (caseStudyClose) {
-
-        caseStudyClose.addEventListener("click", () => {
-
-            toggleCaseStudy(false);
-
-            caseStudyButton.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-
-        });
-
-    }
+    currentYear.textContent = new Date().getFullYear();
 
 }
 
+
+/* =========================================
+   06. CONSOLE MESSAGE
+========================================= */
+
+console.log(
+    "%c Maaz Khan | Portfolio ",
+    "background: #252522; color: #D8C7A9; padding: 10px; font-size: 14px; font-weight: bold;"
+);
+
+console.log("Portfolio JavaScript loaded successfully.");
